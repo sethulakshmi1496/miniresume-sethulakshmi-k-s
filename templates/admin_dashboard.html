@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mini Resume Collector</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h2 class="brand-title">Mini Resume Collector Application</h2>
+        </div>
+        <div class="nav-right">
+            <a href="/" class="admin-portal-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path
+                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Home
+            </a>
+            <a href="/admin/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="glass-card">
+            <div class="dashboard-header">
+                <h1 class="page-title">Resume Dashboard</h1>
+                <p class="page-subtitle">Total Submissions: {{ resumes|length }}</p>
+            </div>
+
+            {% if resumes %}
+            <div class="resume-grid">
+                {% for resume in resumes %}
+                <div class="resume-card glass-card">
+                    <div class="resume-card-header">
+                        <h3>{{ resume.full_name }}</h3>
+                        <span class="badge">{{ resume.highest_education }}</span>
+                    </div>
+                    <div class="resume-card-body">
+                        <p><strong>Email:</strong> {{ resume.email }}</p>
+                        <p><strong>Phone:</strong> {{ resume.phone }}</p>
+                        <p><strong>Skills:</strong> {{ resume.technical_skills|truncatewords:10 }}</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <a href="/admin/resume/{{ resume.id }}" class="view-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            View Details
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <p>No resumes submitted yet</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

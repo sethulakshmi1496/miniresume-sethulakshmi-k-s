@@ -1,0 +1,8 @@
+
+Django
+djangorestframework
+Markdown
+django-cors-headers
+django-extensions
+whitenoise
+requests

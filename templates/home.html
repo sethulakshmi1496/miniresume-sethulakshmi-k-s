@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Resume Collector</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h2 class="brand-title">Mini Resume Collector Application</h2>
+        </div>
+        <div class="nav-right">
+            <button class="admin-portal-btn" onclick="showAdminLogin()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Admin Portal
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="glass-card">
+            <h1 class="page-title">Submit Your Resume</h1>
+            <p class="page-subtitle">Join our talent pool by sharing your professional details</p>
+
+            <form id="resumeForm" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1234567890">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile</label>
+                        <input type="text" id="linkedin" name="linkedin" placeholder="linkedin.com/in/yourprofile">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="github">GitHub Profile</label>
+                        <input type="text" id="github" name="github" placeholder="github.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label for="highest_education">Highest Education *</label>
+                        <input type="text" id="highest_education" name="highest_education" required
+                            placeholder="B.Tech in Computer Science">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="summary">Professional Summary</label>
+                    <textarea id="summary" name="summary" rows="3"
+                        placeholder="Brief overview of your professional background..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="technical_skills">Technical Skills *</label>
+                    <textarea id="technical_skills" name="technical_skills" rows="2" required
+                        placeholder="Python, Django, React, AWS, Docker..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="professional_experience">Professional Experience</label>
+                    <textarea id="professional_experience" name="professional_experience" rows="4"
+                        placeholder="Describe your work experience..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="internships">Internships</label>
+                    <textarea id="internships" name="internships" rows="3"
+                        placeholder="Details of internships completed..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="project_details">Project Details</label>
+                    <textarea id="project_details" name="project_details" rows="4"
+                        placeholder="Describe your key projects..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="interests">Interests</label>
+                    <textarea id="interests" name="interests" rows="2"
+                        placeholder="Your professional interests and hobbies..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="resume_file">Upload File (PDF/DOC)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="resume_file" name="resume_file" accept=".pdf,.doc,.docx">
+                        <label for="resume_file" class="file-upload-label">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4m14-7l-5-5m0 0L7 8m5-5v12" />
+                            </svg>
+                            <span>Choose File</span>
+                        </label>
+                        <span class="file-name">No file chosen</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                    </svg>
+                    Submit Resume
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" onclick="closeAdminLogin()">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm" method="POST" action="/admin/login">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="admin_username">Username</label>
+                    <input type="text" id="admin_username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin_password">Password</label>
+                    <input type="password" id="admin_password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success/Error Popup -->
+    <div id="messagePopup" class="popup hidden">
+        <div class="popup-content">
+            <span class="popup-icon"></span>
+            <p class="popup-message"></p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
